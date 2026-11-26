@@ -69,10 +69,10 @@ async function seed() {
     });
     console.log('✅ Offices created');
 
-    // 2. Create Users
+    // 2. Create Users (User model pre-save hook handles password hashing)
     const defaultPassword = 'Password@123';
-    const hashedPassword = await hash(defaultPassword);
-    const adminHashedPassword = await hash('Admin@1234');
+    const hashedPassword = defaultPassword;
+    const adminHashedPassword = 'Admin@1234';
 
     const admin = await User.create({
       name: 'System Admin',
